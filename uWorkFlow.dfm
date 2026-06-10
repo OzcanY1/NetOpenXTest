@@ -2,7 +2,7 @@ object Form2: TForm2
   Left = 0
   Top = 0
   Caption = 'Form2'
-  ClientHeight = 502
+  ClientHeight = 326
   ClientWidth = 831
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
@@ -41,11 +41,81 @@ object Form2: TForm2
     Caption = 'Sirket'
   end
   object Label4: TLabel
-    Left = 448
-    Top = 40
-    Width = 34
+    Left = 408
+    Top = 12
+    Width = 60
     Height = 15
-    Caption = 'Label4'
+    Caption = 'PATHKODU'
+  end
+  object Label5: TLabel
+    Left = 408
+    Top = 36
+    Width = 92
+    Height = 15
+    Caption = 'ONAYNUMARASI'
+  end
+  object Label6: TLabel
+    Left = 408
+    Top = 84
+    Width = 62
+    Height = 15
+    Caption = 'ProgramNo'
+  end
+  object Label7: TLabel
+    Left = 408
+    Top = 60
+    Width = 51
+    Height = 15
+    Caption = 'ModulNo'
+  end
+  object Label8: TLabel
+    Left = 408
+    Top = 181
+    Width = 75
+    Height = 15
+    Caption = 'ILKACIKLAMA'
+  end
+  object Label9: TLabel
+    Left = 408
+    Top = 157
+    Width = 76
+    Height = 15
+    Caption = 'KULLANICINO'
+  end
+  object Label10: TLabel
+    Left = 408
+    Top = 133
+    Width = 49
+    Height = 15
+    Caption = 'Aciklama'
+  end
+  object Label11: TLabel
+    Left = 408
+    Top = 108
+    Width = 51
+    Height = 15
+    Caption = 'IncKeyNo'
+  end
+  object Label12: TLabel
+    Left = 408
+    Top = 230
+    Width = 98
+    Height = 15
+    Caption = 'KAPKULLANICINO'
+  end
+  object Label13: TLabel
+    Left = 408
+    Top = 205
+    Width = 74
+    Height = 15
+    Caption = 'WFONTABLES'
+  end
+  object Durum: TLabel
+    Left = 408
+    Top = 264
+    Width = 345
+    Height = 15
+    Caption = 'Durum'
   end
   object edtSirket: TEdit
     Left = 144
@@ -89,84 +159,80 @@ object Form2: TForm2
     TabOrder = 4
     OnClick = btnOnayClick
   end
-  object Edit1: TEdit
-    Left = 528
-    Top = 37
-    Width = 201
+  object PATHKODU: TEdit
+    Left = 520
+    Top = 8
+    Width = 200
     Height = 23
     TabOrder = 5
-    Text = 'Edit1'
+    Text = 'Siparis1'
   end
-  object Edit2: TEdit
-    Left = 528
-    Top = 62
-    Width = 201
+  object ONAYNUMARASI: TEdit
+    Left = 520
+    Top = 32
+    Width = 200
     Height = 23
     TabOrder = 6
-    Text = 'Edit2'
   end
-  object Edit3: TEdit
-    Left = 528
-    Top = 87
-    Width = 121
+  object ModulNo: TEdit
+    Left = 520
+    Top = 56
+    Width = 200
     Height = 23
     TabOrder = 7
-    Text = 'Edit3'
+    Text = '1'
   end
-  object Edit4: TEdit
-    Left = 528
-    Top = 112
-    Width = 121
+  object ProgramNo: TEdit
+    Left = 520
+    Top = 80
+    Width = 200
     Height = 23
     TabOrder = 8
-    Text = 'Edit4'
+    Text = '8'
   end
-  object Edit5: TEdit
-    Left = 528
-    Top = 136
-    Width = 121
+  object IncKeyNo: TEdit
+    Left = 520
+    Top = 104
+    Width = 200
     Height = 23
     TabOrder = 9
-    Text = 'Edit5'
   end
-  object Edit6: TEdit
-    Left = 528
-    Top = 160
-    Width = 121
+  object Aciklama: TEdit
+    Left = 520
+    Top = 129
+    Width = 200
     Height = 23
     TabOrder = 10
-    Text = 'Edit6'
   end
-  object Edit7: TEdit
-    Left = 528
-    Top = 184
-    Width = 121
+  object KULLANICINO: TEdit
+    Left = 520
+    Top = 153
+    Width = 200
     Height = 23
     TabOrder = 11
-    Text = 'Edit7'
+    Text = '1'
   end
-  object Edit8: TEdit
-    Left = 528
-    Top = 208
-    Width = 121
+  object ILKACIKLAMA: TEdit
+    Left = 520
+    Top = 177
+    Width = 200
     Height = 23
     TabOrder = 12
-    Text = 'Edit8'
   end
-  object Edit9: TEdit
-    Left = 528
-    Top = 233
-    Width = 121
+  object WFONTABLES: TEdit
+    Left = 520
+    Top = 201
+    Width = 200
     Height = 23
     TabOrder = 13
-    Text = 'Edit9'
+    Text = 'TblSipamas,TblSipatra,TblSSatirAc'
   end
-  object Edit10: TEdit
-    Left = 528
-    Top = 255
-    Width = 121
+  object KAPKULLANICINO: TEdit
+    Left = 520
+    Top = 226
+    Width = 200
     Height = 23
     TabOrder = 14
-    Text = 'Edit10'
+    Text = '1'
   end
 end

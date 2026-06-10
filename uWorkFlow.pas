@@ -18,16 +18,26 @@ type
     btnOnay: TButton;
     LabelSirket: TLabel;
     Label4: TLabel;
-    Edit1: TEdit;
-    Edit2: TEdit;
-    Edit3: TEdit;
-    Edit4: TEdit;
-    Edit5: TEdit;
-    Edit6: TEdit;
-    Edit7: TEdit;
-    Edit8: TEdit;
-    Edit9: TEdit;
-    Edit10: TEdit;
+    PATHKODU: TEdit;
+    ONAYNUMARASI: TEdit;
+    ModulNo: TEdit;
+    ProgramNo: TEdit;
+    IncKeyNo: TEdit;
+    Aciklama: TEdit;
+    KULLANICINO: TEdit;
+    ILKACIKLAMA: TEdit;
+    WFONTABLES: TEdit;
+    KAPKULLANICINO: TEdit;
+    Label5: TLabel;
+    Label6: TLabel;
+    Label7: TLabel;
+    Label8: TLabel;
+    Label9: TLabel;
+    Label10: TLabel;
+    Label11: TLabel;
+    Label12: TLabel;
+    Label13: TLabel;
+    Durum: TLabel;
     procedure btnbaglanClick(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure btnOnayClick(Sender: TObject);
@@ -81,23 +91,26 @@ begin
         FWFTObj.TransactSupport := False;
         Try
             //FWFTObj.NetsisTransaction(ttBaslat);
-            FWFTObj.PATHKODU :='Siparis1';
-            FWFTObj.ONAYNUMARASI :=1060;
-            FWFTObj.ModulNo :=1;
-            FWFTObj.ProgramNo :=8;
-            FWFTObj.IncKeyNo := 1163;
+            FWFTObj.PATHKODU :=PATHKODU.Text;
+            FWFTObj.ONAYNUMARASI :=StrToInt(ONAYNUMARASI.Text);
+            FWFTObj.ModulNo :=StrToInt(ModulNo.Text);
+            FWFTObj.ProgramNo :=StrToInt(ProgramNo.Text);
+            FWFTObj.IncKeyNo := StrToInt(IncKeyNo.Text);
             FWFTObj.DURUMU := wfdOnaylanmis;
-            FWFTObj.Aciklama := 'OK';
-            FWFTObj.KULLANICINO := 1;
+            FWFTObj.Aciklama :=Aciklama.Text;
+            FWFTObj.KULLANICINO := StrToInt(KULLANICINO.Text);
             FWFTObj.DBOPTYPE :=wfproOnay ;// wfproInsert;
-            FWFTObj.ILKACIKLAMA :='[Düzeltme] [Satýcý Sipariþleri] [Risk Onay:Hayýr] Cari Kodu:320011408 / Cari Ýsim:145 NOLU SINIRLI SORUMLU GEMLÝK TREYLER MOTORLU TAÞIYICILAR KOOPERATÝFÝ / Belge No:Z00000000000001 / Tutar:62917.72 TL / ';
-            FWFTObj.WFONTABLES := 'TblSipamas,TblSipatra,TblSSatirAc';
+            FWFTObj.ILKACIKLAMA :=ILKACIKLAMA.Text;
+            FWFTObj.WFONTABLES :=WFONTABLES.Text ;
             FWFTObj.WFPROCESSTYPE := wfproOnay;
             ShowMessage('Calistir');
+            durum.Caption:='Çalıştırıldı';
             FWFTObj.Calistir;
             ShowMessage('Guncelle');
+            durum.Caption:='Duzenleme Guncelle';
             FWFTObj.CIKISZAMANI := Date+Time;
-            FWFTObj.KAPKULLANICINO := 1;
+            FWFTObj.KAPKULLANICINO :=StrToInt(KAPKULLANICINO.Text);
+            durum.Caption:='Kayıt Guncelle';
             ShowMessage('kayitDuzelt');
             FWFTObj.kayitDuzelt;
 
@@ -113,46 +126,9 @@ begin
     Finally
         FWFTObj := nil;
         ShowMessage('OK1');
+        durum.Caption:='Kayıt Tamamlandı';
     End;
-    {
 
-    Try
-        ShowMessage('Oany Başladı -2 ');
-        FWFTObj := Kernel.yeniIsAkis(Sirket);
-        FWFTObj.TransactSupport := False;
-        Try
-            //FWFTObj.NetsisTransaction(ttBaslat);
-            FWFTObj.PATHKODU :='Siparis1';
-            FWFTObj.ONAYNUMARASI :=1056;
-            FWFTObj.ModulNo :=1;
-            FWFTObj.ProgramNo :=8;
-            FWFTObj.IncKeyNo := 1165;
-            FWFTObj.DURUMU := wfdOnaylanmis;
-            FWFTObj.Aciklama := 'OK';
-            FWFTObj.KULLANICINO := 1;
-            FWFTObj.DBOPTYPE :=wfproOnay ;// wfproInsert;
-            FWFTObj.ILKACIKLAMA :='[Düzeltme] [Satýcý Sipariþleri] [Risk Onay:Hayýr] Cari Kodu:320011408 / Cari Ýsim:145 NOLU SINIRLI SORUMLU GEMLÝK TREYLER MOTORLU TAÞIYICILAR KOOPERATÝFÝ / Belge No:Z00000000000001 / Tutar:62917.72 TL / ';
-            FWFTObj.WFONTABLES := 'TblSipamas,TblSipatra,TblSSatirAc';
-            FWFTObj.WFPROCESSTYPE := wfproOnay;
-            ShowMessage('Calistir');
-            FWFTObj.Calistir;
-            FWFTObj.CIKISZAMANI := Date+Time;
-            FWFTObj.KAPKULLANICINO := 1;
-            ShowMessage('kayitDuzelt');
-            FWFTObj.kayitDuzelt;
-        Except
-            On E:Exception Do
-            Begin
-                //FWFTObj.NetsisTransaction(ttGeriAl);
-                ShowMessage(E.Message +#13#10+'D nen Hata 2: '+Kernel.SonNetsisHata.Hata+#13#10 + ' Detay : ' + Kernel.SonNetsisHata.Detay);
-                Exit;
-            End;
-        End;
-        //FWFTObj.NetsisTransaction(ttBitir);
-    Finally
-        FWFTObj := nil;
-        ShowMessage('OK 2');
-    End;   }
 end;
 
 procedure TForm2.FormDestroy(Sender: TObject);
